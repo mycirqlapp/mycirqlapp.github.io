@@ -98,6 +98,11 @@
   .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;
          box-shadow:var(--shadow);background:var(--card)}
   .frame img{width:100%;height:auto}
+  .langs{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:30px}
+  @media (max-width:700px){.langs{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .langs figure{margin:0}
+  .langs .frame{border-radius:12px}
+  .langs figcaption{text-align:center;font-size:15px;color:var(--sub);margin-top:8px}
   .shots{display:flex;gap:20px;overflow-x:auto;padding:6px 22px 22px;
          justify-content:safe center;
          scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -199,8 +204,8 @@
     </div>
     <div class="frame" style="margin-top:38px">
       <picture>
-        <source media="(max-width:700px)" srcset="img/hub3_en_sp.jpg" width="820" height="691">
-        <img src="img/hub3_en.jpg" alt="The relationship map. The circle around the person in the middle is color-coded into Relatives, Friends and Workplace, with named lines to Father, Mother, Wife, Daughter, Sister, Grandfather and Friend" width="1400" height="1083">
+        <source media="(max-width:700px)" srcset="img/hub4_en_sp.jpg" width="820" height="1019">
+        <img src="img/hub4_en.jpg" alt="The hub view. The circle around the person in the middle is colour-coded into Relatives, Friends and Workplace, with named lines to about 45 people — grandparents, parents, siblings, children, cousins, friends and colleagues" width="1400" height="1267">
       </picture>
     </div>
   </div>
@@ -257,9 +262,9 @@
     <div class="showcase" style="margin-top:34px">
       <h3>A chart view, grouped by area</h3>
       <p class="cap">Besides the radiating hub at the top of this page, the same connections can be shown as a vertical chart. Relatives run down the left, friends down the right and the workplace sits below — each keeping its own colour, so it stays clear who belongs to which group however many people you add.</p>
-      <div class="bleed">
+      <div style="max-width:900px;margin:0 auto">
         <div class="frame">
-          <img src="img/chart3_en.jpg" alt="The relationship chart view. Grandparents, parents, siblings, friends and colleagues are laid out in columns inside the colour-coded Relatives, Friends and Workplace areas" width="1400" height="1000" loading="lazy">
+          <img src="img/chart4_en.jpg" alt="The relationship chart view. About 40 people — grandparents, parents, aunts, uncles, cousins, friends and colleagues — are laid out in columns inside the colour-coded Relatives, Friends and Workplace areas" width="1400" height="1351" loading="lazy">
         </div>
       </div>
     </div>
@@ -320,13 +325,36 @@
     <div class="showcase" style="margin-top:34px">
       <h3>Room to breathe on iPad</h3>
       <p class="cap">The relationship map spreads across the whole screen, still colour-coded into Relatives, Friends and Workplace. From the person in the middle, named lines reach out to parents, spouse, friends and colleagues.</p>
-      <div class="frame"><img src="img/ipad_hub3_en.jpg" alt="The relationship map on iPad. The circle is colour-coded into Relatives, Friends and Workplace, with named connections radiating from the person in the centre" width="1400" height="933" loading="lazy"></div>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_hub4_en.jpg" alt="The relationship map on iPad. The circle is colour-coded into Relatives, Friends and Workplace, with named connections radiating from the person in the centre" width="1032" height="1376" loading="lazy"></div>
     </div>
     <div class="showcase">
       <h3>See the whole family tree</h3>
       <p class="cap">A vertical, Japanese-style family tree. On iPad you can take in several generations at once.</p>
-      <div class="frame"><img src="img/ipad_tree3_en.jpg" alt="The family tree on iPad, several generations stacked vertically, with a legend for married, divorced, widowed and deceased lines" width="1400" height="933" loading="lazy"></div>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_tree4_en.jpg" alt="The family tree on iPad, several generations stacked vertically, with a legend for married, divorced, widowed and deceased lines" width="1032" height="1376" loading="lazy"></div>
     </div>
+  </div>
+</section>
+<section id="languages">
+  <div class="wrap">
+    <p class="eyebrow">13 LANGUAGES</p>
+    <h2>Available in 13 languages</h2>
+    <p class="sub">Japanese, English, Chinese (Simplified and Traditional), Korean, German, French, Spanish, Italian, Portuguese (Portugal and Brazil), Indonesian and Hindi. The whole screen, including family-tree relationship labels, appears in the language you choose.</p>
+    <div class="langs">
+      <figure><div class="frame"><img src="img/lang_ja.jpg" alt="Family tree screen in 日本語" width="440" height="633" loading="lazy"></div><figcaption lang="ja">日本語</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_en.jpg" alt="Family tree screen in English" width="440" height="633" loading="lazy"></div><figcaption lang="en">English</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hans.jpg" alt="Family tree screen in 简体中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hans">简体中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hant.jpg" alt="Family tree screen in 繁體中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hant">繁體中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_ko.jpg" alt="Family tree screen in 한국어" width="440" height="633" loading="lazy"></div><figcaption lang="ko">한국어</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_de.jpg" alt="Family tree screen in Deutsch" width="440" height="633" loading="lazy"></div><figcaption lang="de">Deutsch</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_fr.jpg" alt="Family tree screen in Français" width="440" height="633" loading="lazy"></div><figcaption lang="fr">Français</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_es.jpg" alt="Family tree screen in Español" width="440" height="633" loading="lazy"></div><figcaption lang="es">Español</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_it.jpg" alt="Family tree screen in Italiano" width="440" height="633" loading="lazy"></div><figcaption lang="it">Italiano</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-PT.jpg" alt="Family tree screen in Português (Portugal)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-PT">Português (Portugal)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-BR.jpg" alt="Family tree screen in Português (Brasil)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-BR">Português (Brasil)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_id.jpg" alt="Family tree screen in Bahasa Indonesia" width="440" height="633" loading="lazy"></div><figcaption lang="id">Bahasa Indonesia</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_hi.jpg" alt="Family tree screen in हिन्दी" width="440" height="633" loading="lazy"></div><figcaption lang="hi">हिन्दी</figcaption></figure>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">All people and names shown on these screens are fictional.</p>
   </div>
 </section>
 <section class="mac" id="mac">
@@ -341,9 +369,9 @@
     </p>
     <div class="bleed" style="margin-top:30px">
       <div class="frame">
-        <img src="img/mac_win_en.jpg" alt="MyCIRQL on Mac. The contact list sits on the left and the relationship map fills the middle, color-coded into Relatives, Friends and Workplace" width="1600" height="1105" loading="lazy">
+        <img src="img/mac_tree4_en.jpg" alt="MyCIRQL on Mac. The contact list sits on the left, a four-generation family tree fills the middle, and the profile is on the right" width="1440" height="900" loading="lazy">
       </div>
-      <p>The list, the map and the profile side by side. The buttons along the bottom switch between Hub, Family tree, Relationship chart and Org chart.</p>
+      <p>The list, the family tree and the profile side by side. The buttons along the bottom switch between Hub, Family tree, Relationship chart and Org chart.</p>
     </div>
     <p style="text-align:center;margin-top:32px">
       <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'mac_en'})">See it on the Mac App Store</a>
