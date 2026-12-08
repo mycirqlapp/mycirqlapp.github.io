@@ -1,0 +1,35 @@
+# MyCIRQL
+
+> MyCIRQL is a family tree and relationship map app for iPhone, iPad and Mac. It keeps the contact details, birthdays, anniversaries, memorial days and photos of relatives (including in-laws, cousins and distant relatives), friends and colleagues together on the family tree itself. It is for the family you know today, not a genealogy or DNA service.
+
+MyCIRQL is developed by KULQL, an independent developer. It is sold only on the App Store.
+
+## Key facts
+
+- Platforms: iPhone, iPad and Mac (one App Store app, ID 6777648250)
+- App languages: Japanese, English, Korean, Simplified Chinese, Traditional Chinese, Indonesian, Hindi, German, French, Spanish, Italian, Portuguese (Portugal) and Portuguese (Brazil)
+- Four views, switched with one button: Hub (everyone around you in color-coded areas), Family tree (generation by generation), Relationship chart (relatives, friends and workplace by area), Org chart (reporting lines at work)
+- Reminders before birthdays, anniversaries and memorial days
+- Photo album per person, with capture date and approximate age
+- Guest lists for weddings and memorial services can be exported as CSV or PDF
+- Add people by scanning business cards with the camera or by importing from the phone's contacts
+
+## Privacy design
+
+- The developer runs no server. Registered information is not sent to the developer, and the app has no advertising or analytics.
+- Data is stored on the device and, when the user is signed in to iCloud, synced through the user's own private iCloud (CloudKit) area across iPhone, iPad and Mac. Without iCloud, data stays on the device only.
+- One exception: in Japanese, entering a 7-digit postal code sends that code to an external address lookup service (zipcloud) to fill in the address.
+
+## Pricing model
+
+- Free for up to 30 people, including yourself.
+- Premium removes the limit and unlocks every feature. It is available as an auto-renewing subscription (monthly or annual) or as a one-time purchase. See the App Store page for current prices in each country.
+
+## Links
+
+- [App Store](https://apps.apple.com/app/id6777648250): download page
+- [Website (Japanese)](https://mycirqlapp.github.io/)
+- [Website (English)](https://mycirqlapp.github.io/index-en.html)
+- [Privacy Policy (English)](https://mycirqlapp.github.io/privacy-en.html)
+- [Privacy Policy (Japanese)](https://mycirqlapp.github.io/privacy.html)
+- [Sitemap](https://mycirqlapp.github.io/sitemap.xml): pages in all 13 languages
