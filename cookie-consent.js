@@ -11,7 +11,9 @@
   'use strict';
   var GA_ID = 'G-L5DXZ6SEG9';
   var KEY = 'mc_cookie_consent';          // 'granted' | 'denied'
-  var lang = String(document.documentElement.getAttribute('lang') || 'ja').slice(0, 2) === 'en' ? 'en' : 'ja';
+  var LANGS = ['ja', 'en', 'ko', 'zh-Hans', 'zh-Hant', 'id', 'hi', 'de', 'fr', 'es', 'it', 'pt-PT', 'pt-BR'];
+  var lang = String(document.documentElement.getAttribute('lang') || 'ja');
+  if (LANGS.indexOf(lang) < 0) lang = lang.slice(0, 2) === 'ja' ? 'ja' : 'en';
   var TEXT = {
     ja: {
       title: 'Cookie（クッキー）の確認',
@@ -30,9 +32,108 @@
       no: 'Decline',
       nowOn: 'Current choice: Accepted',
       nowOff: 'Current choice: Declined'
+    },
+    "ko": {
+      title: "쿠키 확인",
+      body: "이 사이트는 이용 현황을 파악하기 위해 접속 분석(Google 애널리틱스)을 사용합니다. ‘동의’를 고른 경우에만, 본 페이지·방문 경로·기기 종류 등의 정보가 Google로 전송됩니다.",
+      more: "자세한 내용: 개인정보 처리방침(제9장)",
+      yes: "동의",
+      no: "동의하지 않음",
+      nowOn: "현재 선택: 동의함",
+      nowOff: "현재 선택: 동의하지 않음"
+    },
+    "zh-Hans": {
+      title: "Cookie 确认",
+      body: "本网站使用 Google Analytics（谷歌分析）了解浏览情况。只有在你选择“同意”时，才会把你浏览的页面、来源、设备类型等信息发送给 Google。",
+      more: "详情：隐私政策（第 9 章）",
+      yes: "同意",
+      no: "不同意",
+      nowOn: "当前选择：已同意",
+      nowOff: "当前选择：未同意"
+    },
+    "zh-Hant": {
+      title: "Cookie 確認",
+      body: "本網站使用 Google Analytics（Google 分析）了解瀏覽情況。只有在你選擇「同意」時，才會把你瀏覽的頁面、來源、裝置類型等資訊傳送給 Google。",
+      more: "詳情：隱私權政策（第 9 章）",
+      yes: "同意",
+      no: "不同意",
+      nowOn: "目前選擇：已同意",
+      nowOff: "目前選擇：未同意"
+    },
+    "id": {
+      title: "Cookie",
+      body: "Situs ini menggunakan Google Analytics untuk memahami cara situs dilihat. Hanya jika Anda memilih “Setuju”, informasi seperti halaman yang Anda lihat, asal kunjungan, dan jenis perangkat dikirim ke Google.",
+      more: "Detail: Kebijakan Privasi (Bagian 9)",
+      yes: "Setuju",
+      no: "Tidak setuju",
+      nowOn: "Pilihan saat ini: Setuju",
+      nowOff: "Pilihan saat ini: Tidak setuju"
+    },
+    "hi": {
+      title: "कुकी",
+      body: "यह साइट यह समझने के लिए Google Analytics का उपयोग करती है कि इसे कैसे देखा जाता है। केवल तभी, जब आप “सहमत” चुनते हैं, आपके देखे गए पेज, आप कहाँ से आए और डिवाइस का प्रकार जैसी जानकारी Google को भेजी जाती है।",
+      more: "विवरण: गोपनीयता नीति (अनुभाग 9)",
+      yes: "सहमत",
+      no: "असहमत",
+      nowOn: "वर्तमान चुनाव: सहमत",
+      nowOff: "वर्तमान चुनाव: असहमत"
+    },
+    "de": {
+      title: "Cookies",
+      body: "Diese Website verwendet Google Analytics, um zu verstehen, wie sie genutzt wird. Nur wenn Sie „Zustimmen“ wählen, werden Informationen wie die besuchten Seiten, Ihre Herkunft und Ihr Gerätetyp an Google gesendet.",
+      more: "Details: Datenschutzerklärung (Abschnitt 9)",
+      yes: "Zustimmen",
+      no: "Ablehnen",
+      nowOn: "Aktuelle Wahl: Zugestimmt",
+      nowOff: "Aktuelle Wahl: Abgelehnt"
+    },
+    "fr": {
+      title: "Cookies",
+      body: "Ce site utilise Google Analytics pour comprendre comment il est consulté. Ce n’est que si vous choisissez « Accepter » que des informations comme les pages vues, votre provenance et le type d’appareil sont envoyées à Google.",
+      more: "Détails : politique de confidentialité (section 9)",
+      yes: "Accepter",
+      no: "Refuser",
+      nowOn: "Choix actuel : accepté",
+      nowOff: "Choix actuel : refusé"
+    },
+    "es": {
+      title: "Cookies",
+      body: "Este sitio usa Google Analytics para entender cómo se visita. Solo si elige «Aceptar», se envía a Google información como las páginas que ve, de dónde viene y el tipo de dispositivo.",
+      more: "Detalles: política de privacidad (sección 9)",
+      yes: "Aceptar",
+      no: "Rechazar",
+      nowOn: "Elección actual: aceptado",
+      nowOff: "Elección actual: rechazado"
+    },
+    "it": {
+      title: "Cookie",
+      body: "Questo sito usa Google Analytics per capire come viene visitato. Solo se scegli «Accetta», informazioni come le pagine viste, la provenienza e il tipo di dispositivo vengono inviate a Google.",
+      more: "Dettagli: informativa sulla privacy (sezione 9)",
+      yes: "Accetta",
+      no: "Rifiuta",
+      nowOn: "Scelta attuale: accettato",
+      nowOff: "Scelta attuale: rifiutato"
+    },
+    "pt-PT": {
+      title: "Cookies",
+      body: "Este site usa o Google Analytics para perceber como é visitado. Só se escolher «Aceitar» é que informações como as páginas que vê, de onde vem e o tipo de dispositivo são enviadas para a Google.",
+      more: "Detalhes: política de privacidade (secção 9)",
+      yes: "Aceitar",
+      no: "Recusar",
+      nowOn: "Escolha atual: aceite",
+      nowOff: "Escolha atual: recusado"
+    },
+    "pt-BR": {
+      title: "Cookies",
+      body: "Este site usa o Google Analytics para entender como é visitado. Só se você escolher “Aceitar”, informações como as páginas que você vê, de onde veio e o tipo de aparelho são enviadas ao Google.",
+      more: "Detalhes: política de privacidade (seção 9)",
+      yes: "Aceitar",
+      no: "Recusar",
+      nowOn: "Escolha atual: aceito",
+      nowOff: "Escolha atual: recusado"
     }
   }[lang];
-  var POLICY = lang === 'en' ? 'privacy-en.html#site-analytics' : 'privacy.html#site-analytics';
+  var POLICY = (lang === 'ja' ? 'privacy.html' : 'privacy-' + lang + '.html') + '#site-analytics';
 
   // ---- 保存（localStorage が使えなくても壊れない）----
   var memory = null;

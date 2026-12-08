@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google アナリティクス（GA4）は、Cookie に「同意する」を選んだ人だけ cookie-consent.js が読み込む（同意前は何も読み込まない） -->
+<script src="cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyCIRQL: 멀리 사는 가족까지, 한곳에</title>
+<meta name="description" content="필요할 때 바로 연락할 수 있도록 — 멀리 사는 친척, 자주 연락하지 않는 사람들의 연락처를 정리하세요. iPhone·iPad·Mac용 관계도·가계도 앱. 데이터는 내 기기와 내 iCloud에만 저장됩니다.">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="img/icon.png">
+<link rel="alternate" hreflang="ja" href="https://mycirqlapp.github.io/">
+<link rel="alternate" hreflang="en" href="https://mycirqlapp.github.io/index-en.html">
+<link rel="alternate" hreflang="ko" href="https://mycirqlapp.github.io/index-ko.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mycirqlapp.github.io/index-zh-Hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mycirqlapp.github.io/index-zh-Hant.html">
+<link rel="alternate" hreflang="id" href="https://mycirqlapp.github.io/index-id.html">
+<link rel="alternate" hreflang="hi" href="https://mycirqlapp.github.io/index-hi.html">
+<link rel="alternate" hreflang="de" href="https://mycirqlapp.github.io/index-de.html">
+<link rel="alternate" hreflang="fr" href="https://mycirqlapp.github.io/index-fr.html">
+<link rel="alternate" hreflang="es" href="https://mycirqlapp.github.io/index-es.html">
+<link rel="alternate" hreflang="it" href="https://mycirqlapp.github.io/index-it.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mycirqlapp.github.io/index-pt-PT.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mycirqlapp.github.io/index-pt-BR.html">
+<link rel="alternate" hreflang="x-default" href="https://mycirqlapp.github.io/index-en.html">
+<meta property="og:title" content="MyCIRQL: 멀리 사는 가족까지, 한곳에">
+<meta property="og:description" content="필요할 때 바로 연락할 수 있도록 — 멀리 사는 친척, 자주 연락하지 않는 사람들의 연락처를 정리하세요.">
+<meta property="og:image" content="https://mycirqlapp.github.io/img/icon.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2b2b; --sub:#6b6b6b;
+    --line:#e4ddcf; --akane:#c0414a; --midori:#3c9460; --gold:#b9933f;
+    --deep:#2b2622; --shadow:0 12px 34px rgba(60,45,30,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1a17; --card:#26231f; --ink:#f2ede3; --sub:#a89f92;
+      --line:#3a352e; --akane:#e0737b; --midori:#6fbe8c; --gold:#d4ae5e;
+      --deep:#12100e; --shadow:0 12px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c1a17; --card:#26231f; --ink:#f2ede3; --sub:#a89f92;
+    --line:#3a352e; --akane:#e0737b; --midori:#6fbe8c; --gold:#d4ae5e;
+    --deep:#12100e; --shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2b2b; --sub:#6b6b6b;
+    --line:#e4ddcf; --akane:#c0414a; --midori:#3c9460; --gold:#b9933f;
+    --deep:#2b2622; --shadow:0 12px 34px rgba(60,45,30,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:19px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:720px;margin:0 auto}
+  nav{padding:14px 0;border-bottom:1px solid var(--line);
+      background:color-mix(in srgb, var(--bg) 88%, transparent);
+      position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
+  nav .wrap{display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .brand b{font-size:19px;letter-spacing:.04em;display:block;line-height:1.3}
+  .brand small{font-size:12px;color:var(--sub);letter-spacing:.14em;display:block;line-height:1.2}
+  nav .spacer{flex:1}
+  nav .navlinks{display:flex;gap:20px}
+  nav .navlinks a{color:var(--sub);text-decoration:none;font-size:16px;white-space:nowrap}
+  nav .navlinks a:hover{color:var(--ink)}
+  .lang{font-size:15px;color:var(--sub);text-decoration:none;white-space:nowrap;
+        border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--card)}
+  .lang:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--akane);color:#fff;
+       text-decoration:none;padding:13px 26px;border-radius:999px;font-size:17px;font-weight:600;
+       box-shadow:0 6px 18px rgba(192,65,74,.28);white-space:nowrap;
+       transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(192,65,74,.34)}
+  .hero{padding:60px 0 20px}
+  .hero .inner{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.2;letter-spacing:-.01em;margin-bottom:20px;text-wrap:balance}
+  .hero .lead{font-size:20px;color:var(--sub);margin-bottom:14px}
+  .hero .note{font-size:16px;color:var(--sub);margin-bottom:28px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero .price{font-size:15px;color:var(--sub)}
+  .phone{border:9px solid var(--deep);border-radius:36px;overflow:hidden;box-shadow:var(--shadow);
+         background:var(--deep);max-width:262px;margin:0 auto}
+  .phone img{border-radius:27px}
+  section{padding:56px 0}
+  .eyebrow{text-align:center;font-size:14px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
+  h2{font-size:32px;text-align:center;margin-bottom:10px;letter-spacing:-.01em;text-wrap:balance}
+  .sub{text-align:center;color:var(--sub);font-size:18px;margin-bottom:38px}
+  .example{background:var(--card);border:1px solid var(--line);border-radius:14px;
+           max-width:640px;margin:-14px auto 38px;padding:18px 24px;
+           font-size:16.5px;color:var(--ink);text-align:center;line-height:1.7}
+  .example b{color:var(--akane)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .feature .ico{font-size:30px;margin-bottom:10px}
+  .feature h3{font-size:19px;margin-bottom:7px}
+  .feature p{font-size:16.5px;color:var(--sub);line-height:1.7}
+  .showcase{margin-top:44px}
+  .showcase + .showcase{margin-top:56px}
+  .showcase h3{font-size:23px;margin-bottom:8px;text-align:center}
+  .showcase .cap{font-size:17px;color:var(--sub);max-width:660px;margin:0 auto 22px;text-align:center}
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;
+         box-shadow:var(--shadow);background:var(--card)}
+  .frame img{width:100%;height:auto}
+  .langs{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:30px}
+  @media (max-width:700px){.langs{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .langs figure{margin:0}
+  .langs .frame{border-radius:12px}
+  .langs figcaption{text-align:center;font-size:15px;color:var(--sub);margin-top:8px}
+  .shots{display:flex;gap:20px;overflow-x:auto;padding:6px 22px 22px;
+         justify-content:safe center;
+         scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .shots::-webkit-scrollbar{height:8px}
+  .shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .shot{flex:0 0 214px;scroll-snap-align:center}
+  .shot .phone{max-width:214px;border-width:8px;border-radius:30px}
+  .shot p{text-align:center;font-size:15px;color:var(--sub);margin-top:12px;line-height:1.5}
+  .mac{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  /* Break out of the 1040px .wrap — dense diagrams need the extra width to stay readable. */
+  .bleed{width:min(1400px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+  .bleed .frame{border-radius:14px}
+  .bleed p{font-size:15px;color:var(--sub);text-align:center;margin-top:14px}
+  .pill{display:inline-block;background:color-mix(in srgb, var(--midori) 15%, transparent);
+        color:var(--midori);border:1px solid color-mix(in srgb, var(--midori) 45%, transparent);
+        padding:5px 15px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.06em}
+  .promise{background:var(--deep);color:#f2ede3;border-radius:22px;padding:46px 30px;text-align:center}
+  .promise h2{color:#fff}
+  .promise p{max-width:640px;margin:16px auto 0;color:#cfc7ba;font-size:18px}
+  .promise .small{font-size:15px;color:#9d9487;margin-top:20px}
+  .who ul{max-width:620px;margin:0 auto;list-style:none}
+  .who li{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:16px 20px;margin-bottom:12px;font-size:18px;display:flex;gap:13px;align-items:flex-start}
+  .who li .b{color:var(--akane);font-weight:700;flex:0 0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:16px 20px;margin-bottom:12px}
+  summary{font-size:18px;font-weight:600;cursor:pointer;list-style:none;
+          display:flex;justify-content:space-between;gap:14px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--akane);font-weight:400;flex:0 0 auto}
+  details[open] summary::after{content:"−"}
+  details p{font-size:16.5px;color:var(--sub);margin-top:12px}
+  .final{text-align:center}
+  .final h2{margin-bottom:22px}
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;text-align:center;color:var(--sub);font-size:15px}
+  footer a{color:var(--akane);text-decoration:none}
+  footer .links{margin-bottom:14px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  footer .links a{font-size:17px}
+  footer .langs{font-size:14px;margin-bottom:20px}
+  footer .langs a{color:var(--sub);margin:0 7px}
+  footer .langs{display:block}
+  footer .sitelangs a,footer .sitelangs b{margin:0 7px}
+  footer .sitelangs b{color:var(--ink);font-weight:600}
+  footer .operator{margin:0 0 14px;line-height:1.8}
+  @media(max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .hero .inner{grid-template-columns:1fr;gap:32px}
+    .hero h1{font-size:33px}
+    .hero .cta{justify-content:center}
+    .hero .text{text-align:center}
+    nav .navlinks{display:none}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    body{font-size:18px}
+    .hero h1{font-size:28px}
+    h2{font-size:26px}
+    nav{padding:10px 0}
+    nav .wrap{padding:0 16px;gap:10px}
+    .brand img{width:32px;height:32px}
+    .brand b{font-size:16px}
+    .brand small{font-size:11px}
+    nav .btn{padding:10px 16px;font-size:14px}
+    .lang{padding:5px 10px;font-size:14px}
+    .shots{padding-left:16px;padding-right:16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="img/icon.png" alt="">
+      <span><b>MyCIRQL</b><small>사람 · 가계도</small></span>
+    </a>
+    <span class="spacer"></span>
+    <div class="navlinks">
+      <a href="#features">기능</a>
+      <a href="#screens">화면</a>
+      <a href="#share">공유</a>
+      <a href="#mac">Mac</a>
+      <a href="#privacy">개인정보</a>
+    </div>
+    <a class="lang" href="#site-langs">🌐 언어</a>
+    <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'nav_ko'})">App Store</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="text" style="text-align:center;max-width:740px;margin:0 auto">
+      <h1>멀리 사는 친척과도,<br>계속 이어지도록.</h1>
+      <p class="lead">자주 연락하지는 않아도, 필요할 때는 꼭 연락해야 하는 사람들.<br>그 연락처를 한곳에 정리해 두세요.</p>
+      <p class="note" style="margin-top:18px">결혼으로 가정을 꾸렸을 때, 결혼으로 친척이 늘었을 때, 결혼식이나 장례를 맡게 되었을 때 특히 도움이 됩니다. 답례품, 조의 답례, 멀리 사는 친척까지 빠짐없는 하객 명단 만들기에 쓸 수 있습니다.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'hero_ko'})">App Store에서 다운로드</a>
+        <span class="price">무료로 시작</span>
+      </div>
+    </div>
+    <div class="frame" style="margin-top:38px">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/hub4_ko_sp.jpg" width="820" height="1019">
+        <img src="img/hub4_ko.jpg" alt="허브 화면. 가운데 사람을 둘러싼 원이 친척·친구·직장으로 색이 나뉘어 있고, 조부모·부모·형제·자녀·사촌·친구·동료 등 약 45명과 관계 이름이 적힌 선으로 이어져 있습니다" width="1400" height="1267">
+      </picture>
+    </div>
+  </div>
+</header>
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>할 수 있는 일</h2>
+    <p class="sub">하나씩 입력할수록, 관계의 원이 넓어집니다.</p>
+    <div class="grid">
+      <div class="feature">
+        <div class="ico">🕸️</div>
+        <h3>관계가 한눈에</h3>
+        <p>누가 누구의 무엇인지 고르기만 하면, 그 사람을 중심으로 관계가 퍼져 나갑니다. 친척·친구·직장이 자동으로 세 영역으로 색이 나뉘어, 한눈에 구분할 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🌳</div>
+        <h3>저절로 만들어지는 가계도</h3>
+        <p>부모·자녀·배우자를 추가하면, 가계도가 저절로 만들어집니다. 형제자매는 태어난 순서대로 자동으로 정렬됩니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📷</div>
+        <h3>추억이 남는 앨범</h3>
+        <p>찍은 날짜와 함께 사진을 보관합니다. 사진마다 그때 몇 살이었는지 표시되고, 앨범 전체를 PDF로 내보낼 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🔔</div>
+        <h3>중요한 날을 놓치지 않게</h3>
+        <p>생일·기념일·기일을 미리 알려 주므로, 깜빡 지나치지 않습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📄</div>
+        <h3>명단 만들기도 간단하게</h3>
+        <p>필요한 사람을 골라 CSV나 PDF로 내보낼 수 있어, 결혼식이나 모임에 편리합니다. 관계도와 가계도도 내보낼 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📇</div>
+        <h3>입력이 빠르게</h3>
+        <p>직접 입력하거나, 카메라로 명함을 읽거나, 휴대폰에 이미 있는 연락처에서 가져올 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📤</div>
+        <h3>가까운 사람과 공유</h3>
+        <p>가족이나 모임 단위로 골라 AirDrop으로 건넬 수 있습니다. 받는 사람이 하나하나 손으로 입력하지 않아도 됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="screens">
+  <div class="wrap">
+    <p class="eyebrow">SCREENS</p>
+    <h2>같은 관계를, 줄을 맞춰 정리해서.</h2>
+    <p class="sub">여기 실린 것은 모두 실제 앱 화면입니다.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>영역별로 나뉜 관계도</h3>
+      <p class="cap">이 페이지 맨 위의 퍼져 나가는 허브 말고도, 같은 관계를 세로형 관계도로 볼 수 있습니다. 친척은 왼쪽, 친구는 오른쪽, 직장은 아래쪽에 각자의 색으로 놓이므로, 사람이 아무리 늘어도 누가 어느 그룹인지 분명합니다.</p>
+      <div style="max-width:900px;margin:0 auto">
+        <div class="frame">
+          <img src="img/chart4_ko.jpg" alt="관계도 화면. 조부모·부모·삼촌·이모·사촌·친구·동료 등 약 40명이, 색이 나뉜 친척·친구·직장 영역 안에 줄을 맞춰 놓여 있습니다" width="1400" height="1351" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="share">
+  <div class="wrap">
+    <p class="eyebrow">SHARE</p>
+    <h2>가족을 통째로, 한 번에 공유.</h2>
+    <p class="sub">연락처·관계·사진 앨범 — 보낼 것을 골라 AirDrop으로 건네세요. 받는 사람이 하나하나 손으로 입력하지 않아도 됩니다.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>예를 들어, 한 가족을 한꺼번에 고르기</h3>
+      <p class="cap">관계도나 가계도에서 보낼 사람을 탭해서 고릅니다. 예를 들어 부부와 두 자녀, 모두 네 명을 함께 고르면, 그 사이의 부모·자녀·배우자 관계도 함께 전해집니다. 받는 사람이 한 명씩 추가할 필요 없이, 가족 구성이 그대로 전해집니다.</p>
+    </div>
+    <div class="showcase">
+      <h3>보낼 것만 고르면 됩니다</h3>
+      <p class="cap">이름은 물론, 원하면 전화번호·사진 앨범·관계도 보낼 수 있습니다. 메모와 친밀도는 보내지 않습니다.</p>
+    </div>
+    <div class="showcase">
+      <h3>익숙한 AirDrop으로 전달</h3>
+      <p class="cap">Mac이나 iPhone에서 늘 쓰던 AirDrop으로 파일을 보냅니다. 따로 설정할 것은 없습니다.</p>
+    </div>
+    <div class="showcase">
+      <h3>받는 쪽도 추가가 간단</h3>
+      <p class="cap">받는 사람에게는 이름과 정보가 이미 채워져 있어, 다시 손으로 입력하지 않아도 됩니다. 이미 목록에 있는 사람과 같은 사람인지는 나중에 천천히 정하면 되고, 자동으로 덮어쓰는 일은 없습니다.</p>
+    </div>
+  </div>
+</section>
+<section id="devices">
+  <div class="wrap">
+    <p class="eyebrow">iPhone · iPad · Mac</p>
+    <h2>어느 기기에서나, 같은 관계를.</h2>
+    <p class="sub">iCloud로 자동 동기화되므로, iPhone에서도 iPad에서도 똑같이 쓸 수 있습니다.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>iPad에서는 넓게</h3>
+      <p class="cap">관계도가 화면 가득 펼쳐지고, 친척·친구·직장의 색 구분도 그대로입니다. 가운데 사람에게서 부모·배우자·친구·동료에게로, 관계 이름이 적힌 선이 뻗어 나갑니다.</p>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_hub4_ko.jpg" alt="iPad의 관계도. 원이 친척·친구·직장으로 색이 나뉘고, 가운데 사람에게서 관계 이름이 적힌 선이 퍼져 나갑니다" width="1032" height="1376" loading="lazy"></div>
+    </div>
+    <div class="showcase">
+      <h3>가계도 전체를 한눈에</h3>
+      <p class="cap">세로로 이어지는 일본식 가계도입니다. iPad에서는 여러 세대를 한 번에 볼 수 있습니다.</p>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_tree4_ko.jpg" alt="iPad의 가계도. 여러 세대가 세로로 이어지고, 혼인·이혼·사별·고인을 나타내는 선의 범례가 있습니다" width="1032" height="1376" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section id="languages">
+  <div class="wrap">
+    <p class="eyebrow">13 LANGUAGES</p>
+    <h2>13개 언어로 쓸 수 있습니다</h2>
+    <p class="sub">일본어, 영어, 중국어(간체·번체), 한국어, 독일어, 프랑스어, 스페인어, 이탈리아어, 포르투갈어(포르투갈·브라질), 인도네시아어, 힌디어. 가계도의 관계 이름까지, 화면 전체가 고른 언어로 표시됩니다.</p>
+    <div class="langs">
+      <figure><div class="frame"><img src="img/lang_ja.jpg" alt="가계도 화면: 日本語" width="440" height="633" loading="lazy"></div><figcaption lang="ja">日本語</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_en.jpg" alt="가계도 화면: English" width="440" height="633" loading="lazy"></div><figcaption lang="en">English</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hans.jpg" alt="가계도 화면: 简体中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hans">简体中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hant.jpg" alt="가계도 화면: 繁體中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hant">繁體中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_ko.jpg" alt="가계도 화면: 한국어" width="440" height="633" loading="lazy"></div><figcaption lang="ko">한국어</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_de.jpg" alt="가계도 화면: Deutsch" width="440" height="633" loading="lazy"></div><figcaption lang="de">Deutsch</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_fr.jpg" alt="가계도 화면: Français" width="440" height="633" loading="lazy"></div><figcaption lang="fr">Français</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_es.jpg" alt="가계도 화면: Español" width="440" height="633" loading="lazy"></div><figcaption lang="es">Español</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_it.jpg" alt="가계도 화면: Italiano" width="440" height="633" loading="lazy"></div><figcaption lang="it">Italiano</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-PT.jpg" alt="가계도 화면: Português (Portugal)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-PT">Português (Portugal)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-BR.jpg" alt="가계도 화면: Português (Brasil)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-BR">Português (Brasil)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_id.jpg" alt="가계도 화면: Bahasa Indonesia" width="440" height="633" loading="lazy"></div><figcaption lang="id">Bahasa Indonesia</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_hi.jpg" alt="가계도 화면: हिन्दी" width="440" height="633" loading="lazy"></div><figcaption lang="hi">हिन्दी</figcaption></figure>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">화면에 나오는 사람과 이름은 모두 가상입니다.</p>
+  </div>
+</section>
+<section class="mac" id="mac">
+  <div class="wrap">
+    <p class="eyebrow">FOR MAC</p>
+    <h2>Mac에서도, 같은 관계를.</h2>
+    <p class="sub"><span class="pill">지금 이용 가능</span></p>
+    <p class="narrow" style="text-align:center;color:var(--sub);font-size:18px;margin-bottom:20px">
+      넓은 화면에 목록·관계도·프로필이 나란히 놓입니다. 입력이 빠르고, 많은 사람을 한꺼번에 정리할 때 편리합니다. iCloud로 iPhone·iPad와 늘 같은 내용이 유지됩니다.
+    </p>
+    <div class="bleed" style="margin-top:30px">
+      <div class="frame">
+        <img src="img/mac_tree4_ko.jpg" alt="Mac의 MyCIRQL. 왼쪽에 연락처 목록, 가운데에 4세대 가계도, 오른쪽에 프로필이 있습니다" width="1440" height="900" loading="lazy">
+      </div>
+      <p>목록·가계도·프로필이 나란히. 아래쪽 버튼으로 허브·가계도·관계도·조직도를 전환합니다.</p>
+    </div>
+    <p style="text-align:center;margin-top:32px">
+      <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'mac_ko'})">Mac App Store에서 보기</a>
+    </p>
+    <p class="narrow" style="text-align:center;color:var(--sub);font-size:15px;margin-top:12px">
+      iPhone에서 이미 구입하셨나요? Mac 버전은 추가 비용 없이 쓸 수 있습니다.
+    </p>
+  </div>
+</section>
+<section id="privacy">
+  <div class="wrap">
+    <div class="promise">
+      <h2>입력한 정보는 밖으로 나가지 않습니다.</h2>
+      <p>입력한 내용은 모두 내 기기와 내 iCloud — 나만 들어갈 수 있는 공간 — 에 저장됩니다. SNS 같은 공개 기능은 없고, 개발자도 그 내용을 볼 수 없습니다.</p>
+      <p class="small">개발자의 서버로는 아무것도 보내지 않습니다. 앱이 바깥과 통신하는 것은 iCloud 동기화, 구입 확인, 주소 자동 입력을 위해 우편번호를 외부 주소 서비스로 보낼 때(일본어 표시일 때만), 그리고 ‘지도에서 열기’, ‘WhatsApp’ 등을 탭해 주소나 번호를 그 앱에 넘길 때뿐입니다.</p>
+    </div>
+  </div>
+</section>
+<section class="who">
+  <div class="wrap">
+    <h2>이런 분께</h2>
+    <ul>
+      <li><span class="b">●</span><span>친척과 가족 관계를 정리해 두고 싶은 분</span></li>
+      <li><span class="b">●</span><span>결혼식이나 모임의 하객 명단을 만드는 분</span></li>
+      <li><span class="b">●</span><span>소중한 사람들의 사진과 중요한 날짜를 모아 두고 싶은 분</span></li>
+      <li><span class="b">●</span><span>그 인연을 내 손으로 오래 간직하고 싶은 분</span></li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">&nbsp;</p>
+    <details>
+      <summary>무료인가요?</summary>
+      <p>네. 무료로 나를 포함해 30명까지 등록하고, 관계도와 가계도를 만들고 볼 수 있습니다. 프리미엄에서는 30명 제한이 없어지고, CSV·PDF 내보내기, 앱에서 연락하기, 그림을 이미지로 저장하기 등을 쓸 수 있습니다. 프리미엄은 자동 갱신 구독(월간·연간) 또는 한 번 구입 중에서 고를 수 있으며, 가격은 App Store에 표시되는 금액입니다. 구독은 iPhone·iPad·Mac에서 쓸 수 있습니다. 이미 한 번 구입을 하신 분은 계속 프리미엄입니다.</p>
+    </details>
+    <details>
+      <summary>데이터는 어디에 저장되나요?</summary>
+      <p>내 기기와 내 iCloud에 저장됩니다. 개발자는 볼 수 없습니다. 자세한 내용은 <a href="privacy-ko.html">개인정보 처리방침</a>을 보세요.</p>
+    </details>
+    <details>
+      <summary>iPad와 Mac에서도 같은 데이터를 볼 수 있나요?</summary>
+      <p>네. 같은 Apple 계정으로 로그인하면, iCloud를 통해 각 기기에 표시됩니다.</p>
+    </details>
+    <details>
+      <summary>휴대폰을 바꾸면 어떻게 되나요?</summary>
+      <p>데이터가 iCloud에 있으므로, 새 기기에서 로그인하면 모두 옮겨집니다.</p>
+    </details>
+    <details>
+      <summary>다른 사람이 보지 못하게 할 수 있나요?</summary>
+      <p>네. 앱을 열 때 Face ID·Touch ID·암호를 요구하도록 할 수 있습니다. 화면을 다른 사람에게 보여 줄 때 실명을 숨기는 모드도 있습니다.</p>
+    </details>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>소중한 사람들을,<br>늘 가까이에.</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'final_ko'})">App Store에서 다운로드</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy-ko.html">개인정보 처리방침</a>
+      <a href="mailto:mycirql@gmail.com">문의</a>
+      <a href="#" data-cookie-settings>쿠키 설정</a>
+      <a href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'footer_ko'})">App Store</a>
+    </div>
+    <div class="langs sitelangs" id="site-langs">
+      🌐 이 사이트의 다른 언어:
+      <a href="./" lang="ja">日本語</a>·<a href="index-en.html" lang="en">English</a>·<b lang="ko">한국어</b>·<a href="index-zh-Hans.html" lang="zh-Hans">简体中文</a>·<a href="index-zh-Hant.html" lang="zh-Hant">繁體中文</a>·<a href="index-id.html" lang="id">Bahasa Indonesia</a>·<a href="index-hi.html" lang="hi">हिन्दी</a>·<a href="index-de.html" lang="de">Deutsch</a>·<a href="index-fr.html" lang="fr">Français</a>·<a href="index-es.html" lang="es">Español</a>·<a href="index-it.html" lang="it">Italiano</a>·<a href="index-pt-PT.html" lang="pt-PT">Português (Portugal)</a>·<a href="index-pt-BR.html" lang="pt-BR">Português (Brasil)</a>
+    </div>
+    <div class="langs">
+      개인정보 처리방침:
+      <a href="privacy.html" lang="ja">日本語</a>·<a href="privacy-en.html" lang="en">English</a>·<a href="privacy-ko.html" lang="ko">한국어</a>·<a href="privacy-zh-Hans.html" lang="zh-Hans">简体中文</a>·<a href="privacy-zh-Hant.html" lang="zh-Hant">繁體中文</a>·<a href="privacy-id.html" lang="id">Indonesia</a>·<a href="privacy-hi.html" lang="hi">हिन्दी</a>·<a href="privacy-de.html" lang="de">Deutsch</a>·<a href="privacy-fr.html" lang="fr">Français</a>·<a href="privacy-es.html" lang="es">Español</a>·<a href="privacy-it.html" lang="it">Italiano</a>·<a href="privacy-pt-PT.html" lang="pt-PT">Português (Portugal)</a>·<a href="privacy-pt-BR.html" lang="pt-BR">Português (Brasil)</a>
+    </div>
+    <p class="operator">운영: KULQL<br>사업 내용: 스마트폰 앱의 기획·개발·판매<br>앱: MyCIRQL / <a href="https://voiapp2026.github.io/">VOIQL(일본어)</a></p>
+    <p>© 2026 MyCIRQL</p>
+  </div>
+</footer>
+</body>
+</html>

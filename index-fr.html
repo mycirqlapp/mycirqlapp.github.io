@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google アナリティクス（GA4）は、Cookie に「同意する」を選んだ人だけ cookie-consent.js が読み込む（同意前は何も読み込まない） -->
+<script src="cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyCIRQL : même la famille éloignée, à portée de main</title>
+<meta name="description" content="Des contacts prêts quand il le faut — pour la famille éloignée et les personnes que vous voyez rarement. Une app de schéma des relations et d’arbre généalogique pour iPhone, iPad et Mac. Vos données restent sur votre appareil et dans votre propre iCloud.">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="img/icon.png">
+<link rel="alternate" hreflang="ja" href="https://mycirqlapp.github.io/">
+<link rel="alternate" hreflang="en" href="https://mycirqlapp.github.io/index-en.html">
+<link rel="alternate" hreflang="ko" href="https://mycirqlapp.github.io/index-ko.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://mycirqlapp.github.io/index-zh-Hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mycirqlapp.github.io/index-zh-Hant.html">
+<link rel="alternate" hreflang="id" href="https://mycirqlapp.github.io/index-id.html">
+<link rel="alternate" hreflang="hi" href="https://mycirqlapp.github.io/index-hi.html">
+<link rel="alternate" hreflang="de" href="https://mycirqlapp.github.io/index-de.html">
+<link rel="alternate" hreflang="fr" href="https://mycirqlapp.github.io/index-fr.html">
+<link rel="alternate" hreflang="es" href="https://mycirqlapp.github.io/index-es.html">
+<link rel="alternate" hreflang="it" href="https://mycirqlapp.github.io/index-it.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mycirqlapp.github.io/index-pt-PT.html">
+<link rel="alternate" hreflang="pt-BR" href="https://mycirqlapp.github.io/index-pt-BR.html">
+<link rel="alternate" hreflang="x-default" href="https://mycirqlapp.github.io/index-en.html">
+<meta property="og:title" content="MyCIRQL : même la famille éloignée, à portée de main">
+<meta property="og:description" content="Des contacts prêts quand il le faut — pour la famille éloignée et les personnes que vous voyez rarement.">
+<meta property="og:image" content="https://mycirqlapp.github.io/img/icon.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2b2b; --sub:#6b6b6b;
+    --line:#e4ddcf; --akane:#c0414a; --midori:#3c9460; --gold:#b9933f;
+    --deep:#2b2622; --shadow:0 12px 34px rgba(60,45,30,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1a17; --card:#26231f; --ink:#f2ede3; --sub:#a89f92;
+      --line:#3a352e; --akane:#e0737b; --midori:#6fbe8c; --gold:#d4ae5e;
+      --deep:#12100e; --shadow:0 12px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c1a17; --card:#26231f; --ink:#f2ede3; --sub:#a89f92;
+    --line:#3a352e; --akane:#e0737b; --midori:#6fbe8c; --gold:#d4ae5e;
+    --deep:#12100e; --shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2b2b; --sub:#6b6b6b;
+    --line:#e4ddcf; --akane:#c0414a; --midori:#3c9460; --gold:#b9933f;
+    --deep:#2b2622; --shadow:0 12px 34px rgba(60,45,30,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:19px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:720px;margin:0 auto}
+  nav{padding:14px 0;border-bottom:1px solid var(--line);
+      background:color-mix(in srgb, var(--bg) 88%, transparent);
+      position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
+  nav .wrap{display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .brand b{font-size:19px;letter-spacing:.04em;display:block;line-height:1.3}
+  .brand small{font-size:12px;color:var(--sub);letter-spacing:.14em;display:block;line-height:1.2}
+  nav .spacer{flex:1}
+  nav .navlinks{display:flex;gap:20px}
+  nav .navlinks a{color:var(--sub);text-decoration:none;font-size:16px;white-space:nowrap}
+  nav .navlinks a:hover{color:var(--ink)}
+  .lang{font-size:15px;color:var(--sub);text-decoration:none;white-space:nowrap;
+        border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--card)}
+  .lang:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--akane);color:#fff;
+       text-decoration:none;padding:13px 26px;border-radius:999px;font-size:17px;font-weight:600;
+       box-shadow:0 6px 18px rgba(192,65,74,.28);white-space:nowrap;
+       transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(192,65,74,.34)}
+  .hero{padding:60px 0 20px}
+  .hero .inner{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.2;letter-spacing:-.01em;margin-bottom:20px;text-wrap:balance}
+  .hero .lead{font-size:20px;color:var(--sub);margin-bottom:14px}
+  .hero .note{font-size:16px;color:var(--sub);margin-bottom:28px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero .price{font-size:15px;color:var(--sub)}
+  .phone{border:9px solid var(--deep);border-radius:36px;overflow:hidden;box-shadow:var(--shadow);
+         background:var(--deep);max-width:262px;margin:0 auto}
+  .phone img{border-radius:27px}
+  section{padding:56px 0}
+  .eyebrow{text-align:center;font-size:14px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
+  h2{font-size:32px;text-align:center;margin-bottom:10px;letter-spacing:-.01em;text-wrap:balance}
+  .sub{text-align:center;color:var(--sub);font-size:18px;margin-bottom:38px}
+  .example{background:var(--card);border:1px solid var(--line);border-radius:14px;
+           max-width:640px;margin:-14px auto 38px;padding:18px 24px;
+           font-size:16.5px;color:var(--ink);text-align:center;line-height:1.7}
+  .example b{color:var(--akane)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .feature .ico{font-size:30px;margin-bottom:10px}
+  .feature h3{font-size:19px;margin-bottom:7px}
+  .feature p{font-size:16.5px;color:var(--sub);line-height:1.7}
+  .showcase{margin-top:44px}
+  .showcase + .showcase{margin-top:56px}
+  .showcase h3{font-size:23px;margin-bottom:8px;text-align:center}
+  .showcase .cap{font-size:17px;color:var(--sub);max-width:660px;margin:0 auto 22px;text-align:center}
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;
+         box-shadow:var(--shadow);background:var(--card)}
+  .frame img{width:100%;height:auto}
+  .langs{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:30px}
+  @media (max-width:700px){.langs{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .langs figure{margin:0}
+  .langs .frame{border-radius:12px}
+  .langs figcaption{text-align:center;font-size:15px;color:var(--sub);margin-top:8px}
+  .shots{display:flex;gap:20px;overflow-x:auto;padding:6px 22px 22px;
+         justify-content:safe center;
+         scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .shots::-webkit-scrollbar{height:8px}
+  .shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .shot{flex:0 0 214px;scroll-snap-align:center}
+  .shot .phone{max-width:214px;border-width:8px;border-radius:30px}
+  .shot p{text-align:center;font-size:15px;color:var(--sub);margin-top:12px;line-height:1.5}
+  .mac{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  /* Break out of the 1040px .wrap — dense diagrams need the extra width to stay readable. */
+  .bleed{width:min(1400px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+  .bleed .frame{border-radius:14px}
+  .bleed p{font-size:15px;color:var(--sub);text-align:center;margin-top:14px}
+  .pill{display:inline-block;background:color-mix(in srgb, var(--midori) 15%, transparent);
+        color:var(--midori);border:1px solid color-mix(in srgb, var(--midori) 45%, transparent);
+        padding:5px 15px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.06em}
+  .promise{background:var(--deep);color:#f2ede3;border-radius:22px;padding:46px 30px;text-align:center}
+  .promise h2{color:#fff}
+  .promise p{max-width:640px;margin:16px auto 0;color:#cfc7ba;font-size:18px}
+  .promise .small{font-size:15px;color:#9d9487;margin-top:20px}
+  .who ul{max-width:620px;margin:0 auto;list-style:none}
+  .who li{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:16px 20px;margin-bottom:12px;font-size:18px;display:flex;gap:13px;align-items:flex-start}
+  .who li .b{color:var(--akane);font-weight:700;flex:0 0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:16px 20px;margin-bottom:12px}
+  summary{font-size:18px;font-weight:600;cursor:pointer;list-style:none;
+          display:flex;justify-content:space-between;gap:14px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--akane);font-weight:400;flex:0 0 auto}
+  details[open] summary::after{content:"−"}
+  details p{font-size:16.5px;color:var(--sub);margin-top:12px}
+  .final{text-align:center}
+  .final h2{margin-bottom:22px}
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;text-align:center;color:var(--sub);font-size:15px}
+  footer a{color:var(--akane);text-decoration:none}
+  footer .links{margin-bottom:14px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  footer .links a{font-size:17px}
+  footer .langs{font-size:14px;margin-bottom:20px}
+  footer .langs a{color:var(--sub);margin:0 7px}
+  footer .langs{display:block}
+  footer .sitelangs a,footer .sitelangs b{margin:0 7px}
+  footer .sitelangs b{color:var(--ink);font-weight:600}
+  footer .operator{margin:0 0 14px;line-height:1.8}
+  @media(max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .hero .inner{grid-template-columns:1fr;gap:32px}
+    .hero h1{font-size:33px}
+    .hero .cta{justify-content:center}
+    .hero .text{text-align:center}
+    nav .navlinks{display:none}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    body{font-size:18px}
+    .hero h1{font-size:28px}
+    h2{font-size:26px}
+    nav{padding:10px 0}
+    nav .wrap{padding:0 16px;gap:10px}
+    .brand img{width:32px;height:32px}
+    .brand b{font-size:16px}
+    .brand small{font-size:11px}
+    nav .btn{padding:10px 16px;font-size:14px}
+    .lang{padding:5px 10px;font-size:14px}
+    .shots{padding-left:16px;padding-right:16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="img/icon.png" alt="">
+      <span><b>MyCIRQL</b><small>PROCHES &amp; ARBRE GÉNÉALOGIQUE</small></span>
+    </a>
+    <span class="spacer"></span>
+    <div class="navlinks">
+      <a href="#features">Fonctions</a>
+      <a href="#screens">Écrans</a>
+      <a href="#share">Partage</a>
+      <a href="#mac">Mac</a>
+      <a href="#privacy">Confidentialité</a>
+    </div>
+    <a class="lang" href="#site-langs">🌐 Langue</a>
+    <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'nav_fr'})">App Store</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="text" style="text-align:center;max-width:740px;margin:0 auto">
+      <h1>Même la famille éloignée,<br>toujours en lien.</h1>
+      <p class="lead">Vous ne les contactez pas souvent, mais vous voulez être prêt le moment venu.<br>Rangez ces contacts au même endroit.</p>
+      <p class="note" style="margin-top:18px">Particulièrement utile si vous avez fondé une famille en vous mariant, si le mariage a agrandi votre cercle familial, ou si vous vous retrouvez à organiser un mariage ou des obsèques. Cadeaux de remerciement, remerciements après des condoléances, ou liste d’invités complète jusqu’à la famille éloignée — cette app est là pour vous aider.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'hero_fr'})">Télécharger dans l’App Store</a>
+        <span class="price">Gratuit pour commencer</span>
+      </div>
+    </div>
+    <div class="frame" style="margin-top:38px">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/hub4_fr_sp.jpg" width="820" height="1019">
+        <img src="img/hub4_fr.jpg" alt="La vue Hub. Le cercle autour de la personne au centre est coloré en Famille élargie, Amis et Travail, avec des liens nommés vers environ 45 personnes — grands-parents, parents, frères et sœurs, enfants, cousins, amis et collègues" width="1400" height="1267">
+      </picture>
+    </div>
+  </div>
+</header>
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>Ce que fait l’app</h2>
+    <p class="sub">Chaque geste agrandit un peu plus votre cercle.</p>
+    <div class="grid">
+      <div class="feature">
+        <div class="ico">🕸️</div>
+        <h3>Voir les liens</h3>
+        <p>Indiquez qui est quoi pour qui, et les relations se déploient autour de cette personne. Famille, amis et travail sont automatiquement répartis en trois zones de couleur, pour les distinguer d’un coup d’œil.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🌳</div>
+        <h3>Un arbre généalogique qui se construit tout seul</h3>
+        <p>Ajoutez parents, enfants et conjoints, et l’arbre se forme de lui-même. Les frères et sœurs se rangent automatiquement par ordre de naissance.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📷</div>
+        <h3>Des albums qui se souviennent</h3>
+        <p>Conservez les photos avec leur date de prise de vue. Chacune indique l’âge qu’avait la personne, et l’album entier s’exporte en PDF.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🔔</div>
+        <h3>Ne manquez aucun jour important</h3>
+        <p>Anniversaires, anniversaires de mariage et jours de mémoire sont annoncés à l’avance, pour ne pas les oublier.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📄</div>
+        <h3>Des listes d’invités en toute simplicité</h3>
+        <p>Sélectionnez les personnes voulues et exportez-les en CSV ou en PDF — pratique pour les mariages et les réunions de famille. Les schémas et les arbres s’exportent aussi.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📇</div>
+        <h3>Rapide à remplir</h3>
+        <p>Saisissez-le, scannez une carte de visite avec l’appareil photo, ou reprenez des personnes depuis les contacts déjà présents sur votre téléphone.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📤</div>
+        <h3>Partager avec vos proches</h3>
+        <p>Sélectionnez une famille ou un groupe et transmettez-le par AirDrop — la personne qui le reçoit n’a pas à tout retaper à la main.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="screens">
+  <div class="wrap">
+    <p class="eyebrow">SCREENS</p>
+    <h2>Le même cercle, rangé en colonnes.</h2>
+    <p class="sub">Tout ce qui figure ici est un véritable écran de l’app.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>Une vue en schéma, groupée par zone</h3>
+      <p class="cap">En plus du hub rayonnant en haut de cette page, les mêmes liens peuvent s’afficher en schéma vertical. La famille à gauche, les amis à droite et le travail en dessous — chacun garde sa couleur, pour savoir clairement qui appartient à quel groupe, quel que soit le nombre de personnes ajoutées.</p>
+      <div style="max-width:900px;margin:0 auto">
+        <div class="frame">
+          <img src="img/chart4_fr.jpg" alt="La vue Schéma des relations. Environ 40 personnes — grands-parents, parents, oncles, tantes, cousins, amis et collègues — rangées en colonnes dans les zones colorées Famille élargie, Amis et Travail" width="1400" height="1351" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="share">
+  <div class="wrap">
+    <p class="eyebrow">SHARE</p>
+    <h2>Partagez toute la famille, en un geste.</h2>
+    <p class="sub">Contacts, relations et albums photo — choisissez ce que vous envoyez et transmettez-le par AirDrop. La personne qui le reçoit n’a pas à tout retaper à la main.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>Par exemple : sélectionner toute une famille d’un coup</h3>
+      <p class="cap">Dans le schéma des relations ou l’arbre généalogique, touchez les personnes à envoyer. Si vous sélectionnez par exemple un couple et ses deux enfants — quatre personnes en tout —, les liens parent, enfant et conjoint entre eux partent avec eux. La personne qui reçoit n’a pas à les ajouter un par un — toute la structure familiale arrive telle quelle.</p>
+    </div>
+    <div class="showcase">
+      <h3>Choisissez simplement quoi envoyer</h3>
+      <p class="cap">Les noms, bien sûr — et, si vous le souhaitez, les numéros de téléphone, les albums photo et les relations. Les notes et votre niveau de proximité ne sont jamais envoyés.</p>
+    </div>
+    <div class="showcase">
+      <h3>Transmis avec AirDrop, tout simplement</h3>
+      <p class="cap">Le fichier part par l’AirDrop que vous connaissez déjà, sur Mac ou iPhone. Aucun réglage supplémentaire.</p>
+    </div>
+    <div class="showcase">
+      <h3>Facile à ajouter à l’arrivée</h3>
+      <p class="cap">À la réception, les noms et les informations sont déjà remplis, sans rien retaper. S’il s’agit de quelqu’un déjà présent dans sa liste, la personne le décide plus tard, à son rythme — rien n’est écrasé automatiquement.</p>
+    </div>
+  </div>
+</section>
+<section id="devices">
+  <div class="wrap">
+    <p class="eyebrow">iPhone · iPad · Mac</p>
+    <h2>Le même cercle, sur tous vos appareils.</h2>
+    <p class="sub">Tout se synchronise automatiquement via iCloud, et fonctionne de la même façon sur iPhone et sur iPad.</p>
+    <div class="showcase" style="margin-top:34px">
+      <h3>De l’espace sur iPad</h3>
+      <p class="cap">Le schéma des relations occupe tout l’écran, toujours coloré en Famille élargie, Amis et Travail. Depuis la personne au centre, des liens nommés rejoignent parents, conjoint, amis et collègues.</p>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_hub4_fr.jpg" alt="Le schéma des relations sur iPad. Le cercle est coloré en Famille élargie, Amis et Travail, avec des liens nommés rayonnant depuis la personne au centre" width="1032" height="1376" loading="lazy"></div>
+    </div>
+    <div class="showcase">
+      <h3>Voir tout l’arbre généalogique</h3>
+      <p class="cap">Un arbre généalogique vertical, à la japonaise. Sur iPad, vous embrassez plusieurs générations d’un seul regard.</p>
+      <div class="frame" style="max-width:560px;margin:0 auto"><img src="img/ipad_tree4_fr.jpg" alt="L’arbre généalogique sur iPad, plusieurs générations empilées verticalement, avec une légende des traits marié, divorcé, veuf et décédé" width="1032" height="1376" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section id="languages">
+  <div class="wrap">
+    <p class="eyebrow">13 LANGUAGES</p>
+    <h2>Disponible en 13 langues</h2>
+    <p class="sub">Japonais, anglais, chinois (simplifié et traditionnel), coréen, allemand, français, espagnol, italien, portugais (Portugal et Brésil), indonésien et hindi. Tout l’écran, y compris les liens de parenté de l’arbre, s’affiche dans la langue choisie.</p>
+    <div class="langs">
+      <figure><div class="frame"><img src="img/lang_ja.jpg" alt="Écran de l’arbre généalogique en 日本語" width="440" height="633" loading="lazy"></div><figcaption lang="ja">日本語</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_en.jpg" alt="Écran de l’arbre généalogique en English" width="440" height="633" loading="lazy"></div><figcaption lang="en">English</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hans.jpg" alt="Écran de l’arbre généalogique en 简体中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hans">简体中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_zh-Hant.jpg" alt="Écran de l’arbre généalogique en 繁體中文" width="440" height="633" loading="lazy"></div><figcaption lang="zh-Hant">繁體中文</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_ko.jpg" alt="Écran de l’arbre généalogique en 한국어" width="440" height="633" loading="lazy"></div><figcaption lang="ko">한국어</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_de.jpg" alt="Écran de l’arbre généalogique en Deutsch" width="440" height="633" loading="lazy"></div><figcaption lang="de">Deutsch</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_fr.jpg" alt="Écran de l’arbre généalogique en Français" width="440" height="633" loading="lazy"></div><figcaption lang="fr">Français</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_es.jpg" alt="Écran de l’arbre généalogique en Español" width="440" height="633" loading="lazy"></div><figcaption lang="es">Español</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_it.jpg" alt="Écran de l’arbre généalogique en Italiano" width="440" height="633" loading="lazy"></div><figcaption lang="it">Italiano</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-PT.jpg" alt="Écran de l’arbre généalogique en Português (Portugal)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-PT">Português (Portugal)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_pt-BR.jpg" alt="Écran de l’arbre généalogique en Português (Brasil)" width="440" height="633" loading="lazy"></div><figcaption lang="pt-BR">Português (Brasil)</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_id.jpg" alt="Écran de l’arbre généalogique en Bahasa Indonesia" width="440" height="633" loading="lazy"></div><figcaption lang="id">Bahasa Indonesia</figcaption></figure>
+      <figure><div class="frame"><img src="img/lang_hi.jpg" alt="Écran de l’arbre généalogique en हिन्दी" width="440" height="633" loading="lazy"></div><figcaption lang="hi">हिन्दी</figcaption></figure>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">Toutes les personnes et tous les noms montrés sur ces écrans sont fictifs.</p>
+  </div>
+</section>
+<section class="mac" id="mac">
+  <div class="wrap">
+    <p class="eyebrow">FOR MAC</p>
+    <h2>Le même cercle, sur votre Mac.</h2>
+    <p class="sub"><span class="pill">DISPONIBLE</span></p>
+    <p class="narrow" style="text-align:center;color:var(--sub);font-size:18px;margin-bottom:20px">
+      Le grand écran place la liste, le schéma et la fiche côte à côte. La saisie est plus rapide, et c’est plus simple pour organiser beaucoup de personnes à la fois. Tout reste synchronisé avec votre iPhone et votre iPad via iCloud.
+    </p>
+    <div class="bleed" style="margin-top:30px">
+      <div class="frame">
+        <img src="img/mac_tree4_fr.jpg" alt="MyCIRQL sur Mac. La liste des contacts à gauche, un arbre généalogique sur quatre générations au centre, la fiche à droite" width="1440" height="900" loading="lazy">
+      </div>
+      <p>La liste, l’arbre généalogique et la fiche côte à côte. Les boutons du bas passent de Hub à Arbre généalogique, Schéma des relations et Organigramme.</p>
+    </div>
+    <p style="text-align:center;margin-top:32px">
+      <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'mac_fr'})">Voir dans le Mac App Store</a>
+    </p>
+    <p class="narrow" style="text-align:center;color:var(--sub);font-size:15px;margin-top:12px">
+      Déjà acheté sur iPhone ? La version Mac est incluse sans frais supplémentaires.
+    </p>
+  </div>
+</section>
+<section id="privacy">
+  <div class="wrap">
+    <div class="promise">
+      <h2>Vos informations ne sortent jamais.</h2>
+      <p>Tout ce que vous saisissez est stocké sur votre propre appareil et dans votre propre iCloud — un espace privé auquel vous seul avez accès. Il n’y a pas de fil social, et le développeur n’a aucun moyen de voir quoi que ce soit.</p>
+      <p class="small">Rien n’est envoyé aux serveurs du développeur. L’app ne communique avec l’extérieur que pour la synchronisation iCloud, la vérification des achats, l’envoi d’un code postal à un service d’adresses externe pour remplir une adresse (affichage en japonais uniquement), et lorsque vous touchez « Ouvrir dans Plans », « WhatsApp », etc., qui transmettent l’adresse ou le numéro à cette app.</p>
+    </div>
+  </div>
+</section>
+<section class="who">
+  <div class="wrap">
+    <h2>Pour qui ?</h2>
+    <ul>
+      <li><span class="b">●</span><span>Celles et ceux qui veulent garder une trace de leur famille et de ses liens</span></li>
+      <li><span class="b">●</span><span>Celles et ceux qui préparent une liste d’invités pour un mariage ou une réunion</span></li>
+      <li><span class="b">●</span><span>Celles et ceux qui rassemblent photos et dates importantes de leurs proches</span></li>
+      <li><span class="b">●</span><span>Celles et ceux qui veulent garder ces liens longtemps, entre leurs mains</span></li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <p class="sub">&nbsp;</p>
+    <details>
+      <summary>Est-ce gratuit ?</summary>
+      <p>Oui. Gratuitement, vous pouvez ajouter jusqu’à 30 personnes (vous compris) et créer et consulter votre schéma et votre arbre. Premium supprime la limite de 30 personnes et ajoute l’export CSV et PDF, le contact des personnes depuis l’app et l’enregistrement des schémas en image. Premium est proposé en abonnement à renouvellement automatique (mensuel ou annuel) ou en achat unique ; les prix sont ceux affichés dans l’App Store. Les abonnements sont disponibles sur iPhone, iPad et Mac. Si vous avez déjà l’achat unique, vous gardez Premium pour toujours.</p>
+    </details>
+    <details>
+      <summary>Où sont conservées mes données ?</summary>
+      <p>Sur votre appareil et dans votre propre iCloud. Le développeur ne peut pas les voir. Pour plus de détails, consultez la <a href="privacy-fr.html">politique de confidentialité</a>.</p>
+    </details>
+    <details>
+      <summary>Puis-je voir les mêmes données sur mon iPad et mon Mac ?</summary>
+      <p>Oui. Connectez-vous avec le même compte Apple, et tout apparaît sur chaque appareil via iCloud.</p>
+    </details>
+    <details>
+      <summary>Que se passe-t-il si je change de téléphone ?</summary>
+      <p>Vos données sont dans iCloud : il suffit de vous connecter sur le nouvel appareil pour tout retrouver.</p>
+    </details>
+    <details>
+      <summary>Puis-je empêcher d’autres personnes de le lire ?</summary>
+      <p>Oui. Vous pouvez exiger Face ID, Touch ID ou un code à l’ouverture de l’app. Il existe aussi un mode qui masque les vrais noms quand vous montrez l’écran à quelqu’un.</p>
+    </details>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>Gardez les personnes qui comptent<br>à portée de main.</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'final_fr'})">Télécharger dans l’App Store</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy-fr.html">Politique de confidentialité</a>
+      <a href="mailto:mycirql@gmail.com">Contact</a>
+      <a href="#" data-cookie-settings>Réglages des cookies</a>
+      <a href="https://apps.apple.com/app/id6777648250" onclick="gtag('event','app_store_click',{'button_location':'footer_fr'})">App Store</a>
+    </div>
+    <div class="langs sitelangs" id="site-langs">
+      🌐 Ce site dans d’autres langues :
+      <a href="./" lang="ja">日本語</a>·<a href="index-en.html" lang="en">English</a>·<a href="index-ko.html" lang="ko">한국어</a>·<a href="index-zh-Hans.html" lang="zh-Hans">简体中文</a>·<a href="index-zh-Hant.html" lang="zh-Hant">繁體中文</a>·<a href="index-id.html" lang="id">Bahasa Indonesia</a>·<a href="index-hi.html" lang="hi">हिन्दी</a>·<a href="index-de.html" lang="de">Deutsch</a>·<b lang="fr">Français</b>·<a href="index-es.html" lang="es">Español</a>·<a href="index-it.html" lang="it">Italiano</a>·<a href="index-pt-PT.html" lang="pt-PT">Português (Portugal)</a>·<a href="index-pt-BR.html" lang="pt-BR">Português (Brasil)</a>
+    </div>
+    <div class="langs">
+      Politique de confidentialité :
+      <a href="privacy.html" lang="ja">日本語</a>·<a href="privacy-en.html" lang="en">English</a>·<a href="privacy-ko.html" lang="ko">한국어</a>·<a href="privacy-zh-Hans.html" lang="zh-Hans">简体中文</a>·<a href="privacy-zh-Hant.html" lang="zh-Hant">繁體中文</a>·<a href="privacy-id.html" lang="id">Indonesia</a>·<a href="privacy-hi.html" lang="hi">हिन्दी</a>·<a href="privacy-de.html" lang="de">Deutsch</a>·<a href="privacy-fr.html" lang="fr">Français</a>·<a href="privacy-es.html" lang="es">Español</a>·<a href="privacy-it.html" lang="it">Italiano</a>·<a href="privacy-pt-PT.html" lang="pt-PT">Português (Portugal)</a>·<a href="privacy-pt-BR.html" lang="pt-BR">Português (Brasil)</a>
+    </div>
+    <p class="operator">Exploitant : KULQL<br>Activité : conception, développement et vente d’apps pour smartphone<br>Apps : MyCIRQL / <a href="https://voiapp2026.github.io/">VOIQL (en japonais)</a></p>
+    <p>© 2026 MyCIRQL</p>
+  </div>
+</footer>
+</body>
+</html>
