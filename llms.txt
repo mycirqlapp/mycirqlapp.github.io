@@ -25,6 +25,14 @@ MyCIRQL is developed by KULQL, an independent developer. It is sold only on the 
 - Free for up to 30 people, including yourself.
 - Premium removes the limit and unlocks every feature. It is available as an auto-renewing subscription (monthly or annual) or as a one-time purchase. See the App Store page for current prices in each country.
 
+## Guides
+
+- [法事・四十九日・一周忌の親戚名簿のつくり方 ― 香典と返礼の記録も一緒に](https://mycirqlapp.github.io/guide/houji-shinseki-meibo.html): Japanese
+- [結婚式の親戚リストのつくり方 ― いとこ・はとこ・義理の親戚の続柄を整理するコツ](https://mycirqlapp.github.io/guide/kekkonshiki-shinseki-list.html): Japanese
+- [親戚の個人情報を預けたくない人のための、家系図・親戚管理アプリの選び方](https://mycirqlapp.github.io/guide/shinseki-app-privacy.html): Japanese
+- [How to Keep Track of Extended Family and Cousins — Without Uploading Them to an Ancestry Site](https://mycirqlapp.github.io/guide/organize-extended-family.html): English
+- [How to Prepare a Wedding or Memorial Guest List for Extended Family](https://mycirqlapp.github.io/guide/family-guest-list.html): English
+
 ## Links
 
 - [App Store](https://apps.apple.com/app/id6777648250): download page

@@ -468,4 +468,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mycirqlapp.github.io/privacy-pt-BR.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mycirqlapp.github.io/privacy-en.html"/>
   </url>
+  <url>
+    <loc>https://mycirqlapp.github.io/guide/houji-shinseki-meibo.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://mycirqlapp.github.io/guide/kekkonshiki-shinseki-list.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://mycirqlapp.github.io/guide/shinseki-app-privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://mycirqlapp.github.io/guide/organize-extended-family.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://mycirqlapp.github.io/guide/family-guest-list.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
 </urlset>

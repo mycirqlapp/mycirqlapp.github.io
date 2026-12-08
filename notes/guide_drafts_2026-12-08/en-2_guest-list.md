@@ -25,7 +25,7 @@ Seeing the branches side by side makes the next step much easier.
 
 ## Step 2. Agree on where to draw the line
 
-Common lines are "first cousins and closer", "one invitation per cousin's household" or "anyone who came to the last family wedding". There is no right answer. What matters is that both sides of the family use **the same rule** (opinion). Mark people you're unsure about as "maybe" instead of leaving them off.
+Common lines are "first cousins and closer", "one invitation per cousin's household" or "anyone who came to the last family wedding". There is no right answer. What matters is that both sides of the family use **the same rule**. Mark people you're unsure about as "maybe" instead of leaving them off.
 
 ## Step 3. Build the list with the right columns
 
@@ -69,7 +69,7 @@ Free for up to 30 people, including yourself. CSV and PDF export are Premium fea
 ## FAQ
 
 **Should the guest list be a spreadsheet or an app?**
-A spreadsheet is great for the day itself: RSVPs, seating, catering. An app that keeps the family structure and contact details is better for reusing the list at the next event. Many people use both (opinion).
+A spreadsheet is great for the day itself: RSVPs, seating, catering. An app that keeps the family structure and contact details is better for reusing the list at the next event. Many people use both.
 
 **How do I handle relatives I've lost touch with?**
 Add them with what you know, mark them as "maybe", and ask a closer relative for current contact details.

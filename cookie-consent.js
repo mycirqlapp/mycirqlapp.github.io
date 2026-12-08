@@ -133,7 +133,7 @@
       nowOff: "Escolha atual: recusado"
     }
   }[lang];
-  var POLICY = (lang === 'ja' ? 'privacy.html' : 'privacy-' + lang + '.html') + '#site-analytics';
+  var POLICY = '/' + (lang === 'ja' ? 'privacy.html' : 'privacy-' + lang + '.html') + '#site-analytics';
 
   // ---- 保存（localStorage が使えなくても壊れない）----
   var memory = null;
