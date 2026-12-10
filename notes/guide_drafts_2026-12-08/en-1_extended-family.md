@@ -55,7 +55,7 @@ Your relatives haven't agreed to have their addresses and birthdays stored on so
 
 ## Using MyCIRQL for your extended family
 
-[MyCIRQL](https://mycirqlapp.github.io/index-en.html) is an iPhone, iPad and Mac app that keeps relatives, friends and colleagues on a family tree and relationship chart. It is designed for the family you know today, not for genealogy research or DNA matching.
+[MyCIRQL](https://mycirql.kulql.com/index-en.html) is an iPhone, iPad and Mac app that keeps relatives, friends and colleagues on a family tree and relationship chart. It is designed for the family you know today, not for genealogy research or DNA matching.
 
 - **Pick a relationship, and the tree draws itself.** Choose "Uncle", "Aunt" or "Cousin", and MyCIRQL asks whether it's on your mother's or father's side. Add parents, children and partners, and the family tree is built automatically.
 - **Four views of the same people.** Switch between a hub around you, a family tree, a relationship chart (relatives, friends and workplace) and an org chart.
@@ -63,7 +63,7 @@ Your relatives haven't agreed to have their addresses and birthdays stored on so
 - **Easy to add people.** Import from your phone's contacts, or scan a business card with the camera.
 - **13 languages.** Relationship names appear in the language you choose.
 
-**Where your data lives:** on your device and in your own private iCloud, synced across your iPhone, iPad and Mac. The developer runs no server and cannot see what you enter. The app has no ads and no tracking. See the [Privacy Policy](https://mycirqlapp.github.io/privacy-en.html) for details.
+**Where your data lives:** on your device and in your own private iCloud, synced across your iPhone, iPad and Mac. The developer runs no server and cannot see what you enter. The app has no ads and no tracking. See the [Privacy Policy](https://mycirql.kulql.com/privacy-en.html) for details.
 
 Free for up to 30 people, including yourself.
 

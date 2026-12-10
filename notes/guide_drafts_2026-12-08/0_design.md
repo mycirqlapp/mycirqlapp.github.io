@@ -35,7 +35,7 @@
   "dateModified": "（公開日）",
   "author": {"@type": "Organization", "name": "KULQL"},
   "publisher": {"@type": "Organization", "name": "KULQL"},
-  "mainEntityOfPage": "https://mycirqlapp.github.io/guide/（ファイル名）",
+  "mainEntityOfPage": "https://mycirql.kulql.com/guide/（ファイル名）",
   "about": {"@type": "SoftwareApplication", "name": "MyCIRQL", "operatingSystem": "iOS, iPadOS, macOS", "applicationCategory": "UtilitiesApplication"}
 }
 ```

@@ -3,7 +3,7 @@ import re, html, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DATE = "2026-12-08"
-BASE = "https://mycirqlapp.github.io"
+BASE = "https://mycirql.kulql.com"
 ARTS = [
     ("ja-1_houji-meibo.md", "houji-shinseki-meibo.html", "ja"),
     ("ja-2_kekkonshiki-shinseki.md", "kekkonshiki-shinseki-list.html", "ja"),

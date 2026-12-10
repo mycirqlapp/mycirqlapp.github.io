@@ -50,7 +50,7 @@ The same people will appear at the next wedding, birthday or memorial. Instead o
 
 ## Using MyCIRQL to build the family side of the list
 
-[MyCIRQL](https://mycirqlapp.github.io/index-en.html) is an iPhone, iPad and Mac app that keeps relatives, friends and colleagues on a family tree and relationship chart.
+[MyCIRQL](https://mycirql.kulql.com/index-en.html) is an iPhone, iPad and Mac app that keeps relatives, friends and colleagues on a family tree and relationship chart.
 
 - **Map the family first.** Pick relationships like "Uncle" or "Cousin" (with mother's or father's side), and the family tree is drawn for you. Your partner's family can sit on the same tree.
 - **Export only the people you choose.** Select guests and export them as a CSV file you can open in a spreadsheet. A one-tap preset picks the mailing fields (name, postal code and address).

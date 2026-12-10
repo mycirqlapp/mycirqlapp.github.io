@@ -27,17 +27,17 @@ MyCIRQL is developed by KULQL, an independent developer. It is sold only on the 
 
 ## Guides
 
-- [法事・四十九日・一周忌の親戚名簿のつくり方 ― 香典と返礼の記録も一緒に](https://mycirqlapp.github.io/guide/houji-shinseki-meibo.html): Japanese
-- [結婚式の親戚リストのつくり方 ― いとこ・はとこ・義理の親戚の続柄を整理するコツ](https://mycirqlapp.github.io/guide/kekkonshiki-shinseki-list.html): Japanese
-- [親戚の個人情報を預けたくない人のための、家系図・親戚管理アプリの選び方](https://mycirqlapp.github.io/guide/shinseki-app-privacy.html): Japanese
-- [How to Keep Track of Extended Family and Cousins — Without Uploading Them to an Ancestry Site](https://mycirqlapp.github.io/guide/organize-extended-family.html): English
-- [How to Prepare a Wedding or Memorial Guest List for Extended Family](https://mycirqlapp.github.io/guide/family-guest-list.html): English
+- [法事・四十九日・一周忌の親戚名簿のつくり方 ― 香典と返礼の記録も一緒に](https://mycirql.kulql.com/guide/houji-shinseki-meibo.html): Japanese
+- [結婚式の親戚リストのつくり方 ― いとこ・はとこ・義理の親戚の続柄を整理するコツ](https://mycirql.kulql.com/guide/kekkonshiki-shinseki-list.html): Japanese
+- [親戚の個人情報を預けたくない人のための、家系図・親戚管理アプリの選び方](https://mycirql.kulql.com/guide/shinseki-app-privacy.html): Japanese
+- [How to Keep Track of Extended Family and Cousins — Without Uploading Them to an Ancestry Site](https://mycirql.kulql.com/guide/organize-extended-family.html): English
+- [How to Prepare a Wedding or Memorial Guest List for Extended Family](https://mycirql.kulql.com/guide/family-guest-list.html): English
 
 ## Links
 
 - [App Store](https://apps.apple.com/app/id6777648250): download page
-- [Website (Japanese)](https://mycirqlapp.github.io/)
-- [Website (English)](https://mycirqlapp.github.io/index-en.html)
-- [Privacy Policy (English)](https://mycirqlapp.github.io/privacy-en.html)
-- [Privacy Policy (Japanese)](https://mycirqlapp.github.io/privacy.html)
-- [Sitemap](https://mycirqlapp.github.io/sitemap.xml): pages in all 13 languages
+- [Website (Japanese)](https://mycirql.kulql.com/)
+- [Website (English)](https://mycirql.kulql.com/index-en.html)
+- [Privacy Policy (English)](https://mycirql.kulql.com/privacy-en.html)
+- [Privacy Policy (Japanese)](https://mycirql.kulql.com/privacy.html)
+- [Sitemap](https://mycirql.kulql.com/sitemap.xml): pages in all 13 languages
