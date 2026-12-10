@@ -11,7 +11,7 @@ MyCIRQL is developed by KULQL, an independent developer. It is sold only on the 
 - Four views, switched with one button: Hub (everyone around you in color-coded areas), Family tree (generation by generation), Relationship chart (relatives, friends and workplace by area), Org chart (reporting lines at work)
 - Reminders before birthdays, anniversaries and memorial days
 - Photo album per person, with capture date and approximate age
-- Guest lists for weddings and memorial services can be exported as CSV or PDF
+- Guest lists for weddings and memorial services can be exported as CSV; family trees, relationship charts and photo albums can be exported as PDF
 - Add people by scanning business cards with the camera or by importing from the phone's contacts
 
 ## Privacy design
